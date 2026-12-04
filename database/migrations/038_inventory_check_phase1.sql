@@ -30,9 +30,8 @@ CREATE TABLE IF NOT EXISTS inventory_check_orders (
     deleted_at DATETIME NULL,
     INDEX idx_inventory_check_no (check_no),
     INDEX idx_inventory_check_warehouse_id (warehouse_id),
-    INDEX idx_inventory_check_status (status),
-    INDEX idx_inventory_check_date (check_date)
-) COMMENT='inventory check orders';
+    INDEX idx_inventory_check_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='inventory check orders';
 
 CREATE TABLE IF NOT EXISTS inventory_check_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -64,7 +63,7 @@ CREATE TABLE IF NOT EXISTS inventory_check_items (
     INDEX idx_inventory_check_item_sku_id (sku_id),
     INDEX idx_inventory_check_item_warehouse_id (warehouse_id),
     INDEX idx_inventory_check_item_diff_type (diff_type)
-) COMMENT='inventory check items';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='inventory check items';
 
 INSERT INTO number_rules (biz_type, display_name, prefix, date_format, sequence_length, status, remark) VALUES
 ('inventory_check', '库存盘点单号', 'PD', '20060102', 4, 'active', '库存盘点单自动编号')

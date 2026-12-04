@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS aftersales_part_requests (
     KEY idx_aftersales_part_requests_status (status),
     KEY idx_aftersales_part_requests_outbound (outbound_order_id),
     KEY idx_aftersales_part_requests_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后备件申请单';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后备件申请单' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_part_request_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS aftersales_part_request_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_aftersales_part_request_items_request (part_request_id),
     KEY idx_aftersales_part_request_items_sku (sku_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后备件申请明细';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后备件申请明细' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_ticket_parts (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -136,7 +136,7 @@ CREATE TABLE IF NOT EXISTS aftersales_ticket_parts (
     KEY idx_aftersales_ticket_parts_ticket (ticket_id),
     KEY idx_aftersales_ticket_parts_request (part_request_id),
     KEY idx_aftersales_ticket_parts_outbound (outbound_order_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后工单备件记录';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后工单备件记录' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_rma_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -166,7 +166,7 @@ CREATE TABLE IF NOT EXISTS aftersales_rma_orders (
     KEY idx_aftersales_rma_orders_ticket (ticket_id),
     KEY idx_aftersales_rma_orders_status (status),
     KEY idx_aftersales_rma_orders_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后返厂单';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后返厂单' ROW_FORMAT=DYNAMIC;
 
 UPDATE menus child
 JOIN menus parent ON parent.name = 'aftersales'

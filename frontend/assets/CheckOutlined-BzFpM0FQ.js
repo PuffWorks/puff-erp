@@ -1,0 +1,1 @@
+import{d as o,y as n,z as t,D as r}from"./vendor-vue-CfvhbRKw.js";const s={viewBox:"0 0 48 48",fill:"none",stroke:"currentColor","stroke-width":"4","stroke-linecap":"round","stroke-linejoin":"round"},c=o({name:"CheckOutlined",__name:"CheckOutlined",setup(a){return(i,e)=>(n(),t("svg",s,[...e[0]||(e[0]=[r("path",{d:"M6 24 19 37 43 13"},null,-1)])]))}});export{c as _};

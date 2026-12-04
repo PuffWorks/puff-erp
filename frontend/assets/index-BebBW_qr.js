@@ -1,0 +1,1 @@
+import{as as e}from"./index-C9FsWPHm.js";import{g as s,u as a}from"./_utils-DjL-9SXg.js";function u(r){return s("/serial-numbers",r)}function n(r){return a(e.get(`/serial-numbers/${r}`))}export{n as g,u as l};

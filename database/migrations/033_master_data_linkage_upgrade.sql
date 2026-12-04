@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS brand_category_product_categories (
     KEY idx_bcpc_brand_category (brand_category_id),
     KEY idx_bcpc_product_category (product_category_id),
     KEY idx_bcpc_deleted (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌分类适用商品分类';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌分类适用商品分类' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS brand_product_categories (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS brand_product_categories (
     KEY idx_bpc_brand (brand_id),
     KEY idx_bpc_product_category (product_category_id),
     KEY idx_bpc_deleted (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌适用商品分类';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌适用商品分类' ROW_FORMAT=DYNAMIC;
 
 INSERT IGNORE INTO brand_category_product_categories (brand_category_id, product_category_id)
 SELECT DISTINCT p.brand_category_id, p.product_category_id

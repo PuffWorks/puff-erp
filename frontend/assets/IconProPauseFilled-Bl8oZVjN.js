@@ -1,0 +1,1 @@
+import{d as t,y as a,z as l,D as o}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";var r={viewBox:"0 0 48 48",fill:"none",stroke:"currentColor","stroke-width":"6"},p=t({name:"PauseFilled",__name:"PauseFilled",setup(s){return(n,e)=>(a(),l("svg",r,[...e[0]||(e[0]=[o("path",{d:"M14 5V43"},null,-1),o("path",{d:"M34 5V43"},null,-1)])]))}});export{p as default};

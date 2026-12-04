@@ -66,5 +66,5 @@ CALL add_column_if_missing('audit_logs', 'ip_address', 'VARCHAR(64) NOT NULL DEF
 CALL add_index_if_missing('audit_logs', 'idx_audit_logs_request_path', '`request_path`(191)');
 CALL add_index_if_missing('audit_logs', 'idx_audit_logs_ip_address', '`ip_address`');
 
-DROP PROCEDURE add_index_if_missing;
-DROP PROCEDURE add_column_if_missing;
+DROP PROCEDURE IF EXISTS add_index_if_missing;
+DROP PROCEDURE IF EXISTS add_column_if_missing;

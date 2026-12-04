@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS biz_relations (
     KEY idx_biz_rel_source (source_type, source_id),
     KEY idx_biz_rel_target (target_type, target_id),
     KEY idx_biz_rel_relation_type (relation_type)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO biz_relations (source_type, source_id, source_no, target_type, target_id, target_no, relation_type, created_by, created_at)
 SELECT 'quotation', q.id, q.quotation_no, 'sales_order', so.id, so.sales_order_no, 'convert', COALESCE(so.created_by, q.created_by, 0), COALESCE(so.created_at, q.updated_at, NOW())

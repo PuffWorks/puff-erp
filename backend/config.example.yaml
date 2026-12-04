@@ -1,0 +1,79 @@
+# ==============================================================================
+# PUFF·AIM·ERP 生产环境主配置文件 (Production Config)
+# 适用版本: PUFF·AIM·ERPV1.6.1
+# 上线部署时请重点确认:
+#   1. mysql.password: 数据库密码
+#   2. redis.password: 如果服务器 Redis 设置了密码，请在此填写
+#   3. jwt.secret: 请修改为至少 32 位的随机强密钥
+# ==============================================================================
+
+app:
+  name: hardware-erp-api
+  env: prod
+  host: 127.0.0.1
+  port: 8080
+  debug: false
+  read_timeout_seconds: 15
+  write_timeout_seconds: 15
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  database: hardware_erp_mvp
+  username: root
+  password: CHANGE_ME_MYSQL_PASSWORD
+  charset: utf8mb4
+  parse_time: true
+  loc: Local
+  max_idle_conns: 20
+  max_open_conns: 200
+  conn_max_lifetime_minutes: 60
+
+redis:
+  enabled: true
+  host: 127.0.0.1
+  port: 6379
+  password: "CHANGE_ME_REDIS_PASSWORD"
+  db: 0
+  pool_size: 50
+  dial_timeout_seconds: 5
+  read_timeout_seconds: 3
+  write_timeout_seconds: 3
+
+cache:
+  enabled: true
+  fallback_to_db: true
+  key_prefix: erp
+
+jwt:
+  secret: CHANGE_ME_RANDOM_JWT_SECRET_32_CHARS_MIN
+  issuer: hardware-erp-api
+  access_token_expire_minutes: 720
+
+storage:
+  driver: local
+  local_path: /www/wwwdata/hardware-erp/uploads
+  public_url: ""
+
+license:
+  dir: /www/wwwdata/hardware-erp/license
+  public_key: ""
+  public_key_file: ./license_public.key
+
+watermark:
+  key_id: watermark-v1
+  secret: ""
+  pdf_browser: ""
+  key_file: configs/watermark.key
+
+log:
+  level: info
+  path: /www/wwwroot/hardware-erp/backend/logs/app.log
+
+rate_limit:
+  enabled: true
+  requests_per_minute: 600
+
+cors:
+  allowed_origins: []
+  allow_credentials: true

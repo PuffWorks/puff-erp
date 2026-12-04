@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS crm_leads (
     KEY idx_crm_leads_opportunity (opportunity_id),
     KEY idx_crm_leads_follow (last_follow_time, next_follow_time),
     KEY idx_crm_leads_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS crm_opportunities (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -139,7 +139,7 @@ CREATE TABLE IF NOT EXISTS crm_opportunities (
     KEY idx_crm_opportunities_owner (owner_user_id, owner_org_id),
     KEY idx_crm_opportunities_follow (last_follow_time, next_follow_time),
     KEY idx_crm_opportunities_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS crm_tasks (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -170,7 +170,7 @@ CREATE TABLE IF NOT EXISTS crm_tasks (
     KEY idx_crm_tasks_opportunity (opportunity_id),
     KEY idx_crm_tasks_quotation (quotation_id),
     KEY idx_crm_tasks_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO permissions (code, name, permission_type, module, path, method, sort, status) VALUES
 ('crm:lead:list', 'CRM线索列表', 'api', 'crm', '/api/v1/crm/leads', 'GET', 1641, 'active'),

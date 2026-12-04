@@ -1,0 +1,1 @@
+import{d as o,y as t,z as n,D as r}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";var s={viewBox:"0 0 48 48",fill:"none",stroke:"currentColor","stroke-width":"5","stroke-linecap":"round"},p=o({name:"PlusOutlined",__name:"PlusOutlined",setup(a){return(l,e)=>(t(),n("svg",s,[...e[0]||(e[0]=[r("path",{d:"M24 6V42M6 24H42"},null,-1)])]))}});export{p as default};

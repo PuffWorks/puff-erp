@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS messages (
     KEY idx_messages_todo (recipient_id, is_todo, done_at),
     KEY idx_messages_biz (biz_type, biz_id),
     KEY idx_messages_created_at (created_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS import_tasks (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS import_tasks (
     KEY idx_import_tasks_biz_type (biz_type),
     KEY idx_import_tasks_status (status),
     KEY idx_import_tasks_created_at (created_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS import_task_errors (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS import_task_errors (
     raw_data JSON NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY idx_import_task_errors_task_id (task_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO menus (id, parent_id, name, path, component, redirect, title, icon, sort) VALUES
 (52, 0, 'messageCenter', '/messages', 'LAYOUT', '/messages/list', '消息中心', 'Message', 12),

@@ -204,4 +204,3 @@ INSERT INTO role_permissions (role_id, permission_id) VALUES
 (1, 51),(1, 52),(1, 53)
 ON DUPLICATE KEY UPDATE
 role_id = VALUES(role_id);
-

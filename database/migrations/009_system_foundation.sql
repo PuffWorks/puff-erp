@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS system_orgs (
     KEY idx_system_orgs_parent_id (parent_id),
     KEY idx_system_orgs_status (status),
     KEY idx_system_orgs_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS system_files (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -74,11 +74,11 @@ CREATE TABLE IF NOT EXISTS system_files (
     uploaded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     remark VARCHAR(500) NOT NULL DEFAULT '',
     deleted_at DATETIME NULL,
-    KEY idx_system_files_name (file_name),
+    KEY idx_system_files_name (file_name(191)),
     KEY idx_system_files_biz (business_type, business_id),
     KEY idx_system_files_status (status),
     KEY idx_system_files_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS login_logs (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS login_logs (
     KEY idx_login_logs_username (username),
     KEY idx_login_logs_created_at (created_at),
     KEY idx_login_logs_status (status)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO menus (id, parent_id, name, path, component, redirect, title, icon, sort) VALUES
 (49, 2, 'systemOrganizations', 'organization', '/system/organization/index', '', '机构管理', 'OfficeBuilding', 4),

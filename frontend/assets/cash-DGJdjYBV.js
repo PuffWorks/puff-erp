@@ -1,0 +1,1 @@
+import{as as o}from"./index-C9FsWPHm.js";import{u as t}from"./_utils-DjL-9SXg.js";const r=(a,s)=>t(o.get(`/finance/${a}s/${s}`)),$=(a,s)=>t(o.post(`/finance/${a}s/applications`,s)),f=(a,s,c,n,e=void 0)=>t(o.post(`/finance/${a}s/${s}/${c}`,{remark:n,...e})),h=(a,s,c)=>t(o.post(`/finance/${a}s/${s}/allocate`,c));export{f as a,h as b,$ as c,r as g};

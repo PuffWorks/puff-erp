@@ -158,5 +158,5 @@ CALL add_index_if_missing('receipts', 'idx_receipts_status', '`status`');
 CALL add_index_if_missing('payments', 'idx_payments_purchase_order_id', '`purchase_order_id`');
 CALL add_index_if_missing('payments', 'idx_payments_status', '`status`');
 
-DROP PROCEDURE add_index_if_missing;
-DROP PROCEDURE add_column_if_missing;
+DROP PROCEDURE IF EXISTS add_index_if_missing;
+DROP PROCEDURE IF EXISTS add_column_if_missing;

@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS import_templates (
     UNIQUE KEY uk_import_templates_code (template_code),
     KEY idx_import_templates_module (module_code),
     KEY idx_import_templates_status (status)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CALL add_column_if_missing('import_tasks', 'module_code', 'VARCHAR(64) NOT NULL DEFAULT ''''', 'biz_type');
 CALL add_column_if_missing('import_tasks', 'module_name', 'VARCHAR(100) NOT NULL DEFAULT ''''', 'module_code');

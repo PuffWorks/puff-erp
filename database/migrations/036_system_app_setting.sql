@@ -6,10 +6,10 @@ CREATE TABLE IF NOT EXISTS system_app_settings (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统外观设置';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统外观设置' ROW_FORMAT=DYNAMIC;
 
 INSERT INTO system_app_settings (id, project_name, logo_url, updated_by)
-VALUES (1, '圣泰安科技', '', 0)
+VALUES (1, 'Puff Cloud ERP', '', 0)
 ON DUPLICATE KEY UPDATE
 project_name = IF(project_name = '', VALUES(project_name), project_name);
 

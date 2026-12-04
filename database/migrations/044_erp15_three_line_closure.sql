@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS biz_relations (
     KEY idx_biz_rel_source (source_type, source_id),
     KEY idx_biz_rel_target (target_type, target_id),
     KEY idx_biz_rel_relation_type (relation_type)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_sales_return_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS inventory_sales_return_orders (
     KEY idx_sales_return_warehouse_status (warehouse_id, status),
     KEY idx_sales_return_customer_status (customer_id, status),
     KEY idx_sales_return_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_sales_return_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS inventory_sales_return_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_sales_return_items_order (sales_return_order_id),
     KEY idx_sales_return_items_product_sku (product_id, sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_purchase_return_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS inventory_purchase_return_orders (
     KEY idx_purchase_return_warehouse_status (warehouse_id, status),
     KEY idx_purchase_return_supplier_status (supplier_id, status),
     KEY idx_purchase_return_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_purchase_return_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -97,7 +97,7 @@ CREATE TABLE IF NOT EXISTS inventory_purchase_return_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_purchase_return_items_order (purchase_return_order_id),
     KEY idx_purchase_return_items_product_sku (product_id, sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_adjustment_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS inventory_adjustment_orders (
     KEY idx_adjustment_warehouse_status (warehouse_id, status),
     KEY idx_adjustment_type_status (adjustment_type, status),
     KEY idx_adjustment_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_adjustment_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -137,7 +137,7 @@ CREATE TABLE IF NOT EXISTS inventory_adjustment_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_adjustment_items_order (adjustment_order_id),
     KEY idx_adjustment_items_product_sku (product_id, sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS serial_number_records (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -188,7 +188,7 @@ CREATE TABLE IF NOT EXISTS finance_return_adjustments (
     KEY idx_fin_return_adjust_counterparty (counterparty_type, counterparty_id),
     KEY idx_fin_return_adjust_status (status),
     KEY idx_fin_return_adjust_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 DROP PROCEDURE IF EXISTS add_column_if_missing;
 

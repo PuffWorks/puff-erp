@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS contract_templates (
     KEY idx_contract_templates_type (template_type),
     KEY idx_contract_templates_status (status),
     KEY idx_contract_templates_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS contracts (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS contracts (
     KEY idx_contracts_purchase_order_id (purchase_order_id),
     KEY idx_contracts_status (status),
     KEY idx_contracts_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS contract_files (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS contract_files (
     remark VARCHAR(500) NULL,
     KEY idx_contract_files_contract_id (contract_id),
     KEY idx_contract_files_status (status)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 DROP PROCEDURE IF EXISTS add_column_if_missing;
 DROP PROCEDURE IF EXISTS add_index_if_missing;

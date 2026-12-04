@@ -1,0 +1,1 @@
+import{d as o,y as r,z as n,D as t}from"./vendor-vue-CfvhbRKw.js";const s={viewBox:"0 0 48 48",fill:"none",stroke:"currentColor","stroke-width":"4","stroke-linecap":"round","stroke-linejoin":"round",class:"ele-arrow-up"},i=o({name:"ArrowUp",__name:"ArrowUp",setup(a){return(l,e)=>(r(),n("svg",s,[...e[0]||(e[0]=[t("path",{d:"M10 31 24 17 38 31"},null,-1)])]))}});export{i as _};

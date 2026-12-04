@@ -1,3 +1,6 @@
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(64) NOT NULL UNIQUE,
@@ -8,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at DATETIME NULL,
     KEY idx_users_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS roles (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -18,13 +21,13 @@ CREATE TABLE IF NOT EXISTS roles (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at DATETIME NULL,
     KEY idx_roles_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS user_roles (
     user_id BIGINT UNSIGNED NOT NULL,
     role_id BIGINT UNSIGNED NOT NULL,
     PRIMARY KEY (user_id, role_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS menus (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -38,13 +41,13 @@ CREATE TABLE IF NOT EXISTS menus (
     sort INT NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS role_menus (
     role_id BIGINT UNSIGNED NOT NULL,
     menu_id BIGINT UNSIGNED NOT NULL,
     PRIMARY KEY (role_id, menu_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS permissions (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -52,13 +55,13 @@ CREATE TABLE IF NOT EXISTS permissions (
     name VARCHAR(128) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS role_permissions (
     role_id BIGINT UNSIGNED NOT NULL,
     permission_id BIGINT UNSIGNED NOT NULL,
     PRIMARY KEY (role_id, permission_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS number_sequences (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -66,7 +69,7 @@ CREATE TABLE IF NOT EXISTS number_sequences (
     biz_date VARCHAR(8) NOT NULL,
     current_value BIGINT NOT NULL DEFAULT 0,
     UNIQUE KEY uk_number_sequences (biz_type, biz_date)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS operation_logs (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -81,7 +84,7 @@ CREATE TABLE IF NOT EXISTS operation_logs (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY idx_operation_logs_module_name (module_name),
     KEY idx_operation_logs_created_at (created_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS customers (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -100,7 +103,7 @@ CREATE TABLE IF NOT EXISTS customers (
     KEY idx_customers_name (name),
     KEY idx_customers_status (status),
     KEY idx_customers_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS suppliers (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -119,7 +122,7 @@ CREATE TABLE IF NOT EXISTS suppliers (
     KEY idx_suppliers_name (name),
     KEY idx_suppliers_status (status),
     KEY idx_suppliers_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS products (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -139,7 +142,7 @@ CREATE TABLE IF NOT EXISTS products (
     KEY idx_products_name (name),
     KEY idx_products_status (status),
     KEY idx_products_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS skus (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -159,7 +162,7 @@ CREATE TABLE IF NOT EXISTS skus (
     KEY idx_skus_product_id (product_id),
     KEY idx_skus_status (status),
     KEY idx_skus_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS warehouses (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -177,7 +180,7 @@ CREATE TABLE IF NOT EXISTS warehouses (
     KEY idx_warehouses_name (name),
     KEY idx_warehouses_status (status),
     KEY idx_warehouses_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS projects (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -193,7 +196,7 @@ CREATE TABLE IF NOT EXISTS projects (
     KEY idx_projects_customer_id (customer_id),
     KEY idx_projects_status (status),
     KEY idx_projects_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS quotations (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -219,7 +222,7 @@ CREATE TABLE IF NOT EXISTS quotations (
     KEY idx_quotations_project_id (project_id),
     KEY idx_quotations_status (status),
     KEY idx_quotations_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS quotation_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -243,7 +246,7 @@ CREATE TABLE IF NOT EXISTS quotation_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_quotation_items_quotation_id (quotation_id),
     KEY idx_quotation_items_sku_id (sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS sales_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -270,7 +273,7 @@ CREATE TABLE IF NOT EXISTS sales_orders (
     KEY idx_sales_orders_source_quotation_id (source_quotation_id),
     KEY idx_sales_orders_status (status),
     KEY idx_sales_orders_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS sales_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -295,7 +298,7 @@ CREATE TABLE IF NOT EXISTS sales_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_sales_order_items_sales_order_id (sales_order_id),
     KEY idx_sales_order_items_sku_id (sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS contract_templates (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -319,7 +322,7 @@ CREATE TABLE IF NOT EXISTS contract_templates (
     KEY idx_contract_templates_type (template_type),
     KEY idx_contract_templates_status (status),
     KEY idx_contract_templates_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS contracts (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -352,7 +355,7 @@ CREATE TABLE IF NOT EXISTS contracts (
     KEY idx_contracts_purchase_order_id (purchase_order_id),
     KEY idx_contracts_status (status),
     KEY idx_contracts_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS contract_files (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -370,7 +373,7 @@ CREATE TABLE IF NOT EXISTS contract_files (
     remark VARCHAR(500) NULL,
     KEY idx_contract_files_contract_id (contract_id),
     KEY idx_contract_files_status (status)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS receivables (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -389,7 +392,7 @@ CREATE TABLE IF NOT EXISTS receivables (
     KEY idx_receivables_customer_id (customer_id),
     KEY idx_receivables_status (status),
     KEY idx_receivables_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS payables (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -408,7 +411,7 @@ CREATE TABLE IF NOT EXISTS payables (
     KEY idx_payables_supplier_id (supplier_id),
     KEY idx_payables_status (status),
     KEY idx_payables_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS receipts (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -425,7 +428,7 @@ CREATE TABLE IF NOT EXISTS receipts (
     KEY idx_receipts_receivable_id (receivable_id),
     KEY idx_receipts_customer_id (customer_id),
     KEY idx_receipts_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS payments (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -442,7 +445,7 @@ CREATE TABLE IF NOT EXISTS payments (
     KEY idx_payments_payable_id (payable_id),
     KEY idx_payments_supplier_id (supplier_id),
     KEY idx_payments_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS finance_writeoffs (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -460,7 +463,7 @@ CREATE TABLE IF NOT EXISTS finance_writeoffs (
     deleted_at DATETIME NULL,
     KEY idx_finance_writeoffs_type_target (writeoff_type, target_id),
     KEY idx_finance_writeoffs_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS purchase_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -485,7 +488,7 @@ CREATE TABLE IF NOT EXISTS purchase_orders (
     KEY idx_purchase_orders_supplier_id (supplier_id),
     KEY idx_purchase_orders_status (status),
     KEY idx_purchase_orders_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS purchase_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -506,7 +509,7 @@ CREATE TABLE IF NOT EXISTS purchase_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_purchase_order_items_order_id (purchase_order_id),
     KEY idx_purchase_order_items_sku_id (sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_stocks (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -521,7 +524,7 @@ CREATE TABLE IF NOT EXISTS inventory_stocks (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uk_inventory_stock (warehouse_id, sku_id),
     KEY idx_inventory_stocks_product_id (product_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_records (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -541,7 +544,7 @@ CREATE TABLE IF NOT EXISTS inventory_records (
     KEY idx_inventory_records_biz (biz_type, biz_id),
     KEY idx_inventory_records_sku_id (sku_id),
     KEY idx_inventory_records_warehouse_id (warehouse_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_inbound_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -560,7 +563,7 @@ CREATE TABLE IF NOT EXISTS inventory_inbound_orders (
     KEY idx_inventory_inbound_orders_purchase (source_purchase_order_id),
     KEY idx_inventory_inbound_orders_warehouse (warehouse_id),
     KEY idx_inventory_inbound_orders_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_inbound_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -579,7 +582,7 @@ CREATE TABLE IF NOT EXISTS inventory_inbound_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_inventory_inbound_items_order_id (inbound_order_id),
     KEY idx_inventory_inbound_items_sku_id (sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_outbound_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -602,7 +605,7 @@ CREATE TABLE IF NOT EXISTS inventory_outbound_orders (
     KEY idx_inventory_outbound_orders_warehouse (warehouse_id),
     KEY idx_inventory_outbound_orders_source_biz (source_biz_type, source_biz_id),
     KEY idx_inventory_outbound_orders_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_outbound_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -621,7 +624,7 @@ CREATE TABLE IF NOT EXISTS inventory_outbound_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_inventory_outbound_items_order_id (outbound_order_id),
     KEY idx_inventory_outbound_items_sku_id (sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS serial_numbers (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -641,7 +644,7 @@ CREATE TABLE IF NOT EXISTS serial_numbers (
     KEY idx_serial_numbers_sku_id (sku_id),
     KEY idx_serial_numbers_status (status),
     KEY idx_serial_numbers_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -664,7 +667,7 @@ CREATE TABLE IF NOT EXISTS aftersales (
     KEY idx_aftersales_customer_id (customer_id),
     KEY idx_aftersales_status (status),
     KEY idx_aftersales_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_part_requests (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -696,7 +699,7 @@ CREATE TABLE IF NOT EXISTS aftersales_part_requests (
     KEY idx_aftersales_part_requests_status (status),
     KEY idx_aftersales_part_requests_outbound (outbound_order_id),
     KEY idx_aftersales_part_requests_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_part_request_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -716,7 +719,7 @@ CREATE TABLE IF NOT EXISTS aftersales_part_request_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_aftersales_part_request_items_request (part_request_id),
     KEY idx_aftersales_part_request_items_sku (sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_ticket_parts (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -744,7 +747,7 @@ CREATE TABLE IF NOT EXISTS aftersales_ticket_parts (
     KEY idx_aftersales_ticket_parts_ticket (ticket_id),
     KEY idx_aftersales_ticket_parts_request (part_request_id),
     KEY idx_aftersales_ticket_parts_outbound (outbound_order_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_rma_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -774,7 +777,7 @@ CREATE TABLE IF NOT EXISTS aftersales_rma_orders (
     KEY idx_aftersales_rma_orders_ticket (ticket_id),
     KEY idx_aftersales_rma_orders_status (status),
     KEY idx_aftersales_rma_orders_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_visits (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -810,4 +813,4 @@ CREATE TABLE IF NOT EXISTS aftersales_visits (
     KEY idx_aftersales_visits_status (status),
     KEY idx_aftersales_visits_visit_user (visit_user_id),
     KEY idx_aftersales_visits_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;

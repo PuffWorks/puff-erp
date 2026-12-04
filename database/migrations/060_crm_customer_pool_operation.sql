@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS crm_tags (
     UNIQUE KEY uk_crm_tag_name_type (tag_name, tag_type),
     KEY idx_crm_tags_type_status (tag_type, status),
     KEY idx_crm_tags_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM标签表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM标签表' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS crm_customer_tags (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS crm_customer_tags (
     UNIQUE KEY uk_crm_customer_tag (customer_id, tag_id),
     KEY idx_crm_customer_tags_customer (customer_id),
     KEY idx_crm_customer_tags_tag (tag_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM客户标签关联表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM客户标签关联表' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS crm_customer_operation_logs (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS crm_customer_operation_logs (
     KEY idx_crm_customer_op_customer (customer_id, created_at),
     KEY idx_crm_customer_op_action (action),
     KEY idx_crm_customer_op_operator (operator_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM客户操作记录表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='CRM客户操作记录表' ROW_FORMAT=DYNAMIC;
 
 INSERT INTO permissions (code, name, permission_type, module, path, method, sort, status) VALUES
 ('crm:customer:batchClaim', 'CRM公海客户批量领取', 'api', 'crm', '/api/v1/crm/pool/batch-claim', 'POST', 1635, 'active'),

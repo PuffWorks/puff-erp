@@ -135,7 +135,7 @@ CREATE TABLE IF NOT EXISTS crm_contacts (
     KEY idx_crm_contacts_primary (customer_id, is_primary),
     KEY idx_crm_contacts_decision_role (decision_role),
     KEY idx_crm_contacts_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 UPDATE crm_contacts c
 JOIN (
@@ -185,7 +185,7 @@ CREATE TABLE IF NOT EXISTS crm_follow_records (
     KEY idx_crm_follow_owner_time (owner_user_id, owner_org_id, follow_time),
     KEY idx_crm_follow_next_time (next_follow_time),
     KEY idx_crm_follow_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS crm_customer_transfer_logs (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -201,7 +201,7 @@ CREATE TABLE IF NOT EXISTS crm_customer_transfer_logs (
     KEY idx_crm_transfer_from_user (from_user_id),
     KEY idx_crm_transfer_to_user (to_user_id),
     KEY idx_crm_transfer_operator (operator_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO number_rules (biz_type, display_name, prefix, date_format, sequence_length, status, remark) VALUES
 ('crm_lead', 'CRM线索编号', 'XL', '20060102', 4, 'active', 'CRM 2.0 线索编号预置'),

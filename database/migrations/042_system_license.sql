@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS sys_license (
     INDEX idx_license_no (license_no),
     INDEX idx_status (status),
     INDEX idx_expire_date (expire_date)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统授权表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统授权表' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS sys_license_logs (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS sys_license_logs (
     INDEX idx_license_no (license_no),
     INDEX idx_action (action),
     INDEX idx_created_at (created_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统授权日志表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统授权日志表' ROW_FORMAT=DYNAMIC;
 
 UPDATE menus
 SET parent_id = 44,

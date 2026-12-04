@@ -1,0 +1,1 @@
+import{d as t,y as a,z as o,D as r}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";var l={viewBox:"0 0 48 48",fill:"currentColor"},d=t({name:"CaretUpFilled",__name:"CaretUpFilled",setup(n){return(p,e)=>(a(),o("svg",l,[...e[0]||(e[0]=[r("path",{d:"M8 34H40L24 14Z"},null,-1)])]))}});export{d as default};

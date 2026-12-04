@@ -1,0 +1,1 @@
+import{as as r}from"./index-C9FsWPHm.js";import{u as a}from"./_utils-DjL-9SXg.js";function c(){return a(r.get("/finance/workbench"))}function p(n,e="审批通过"){return a(r.post(`/finance/payments/${n}/approve`,{remark:e}))}function i(n,e){return a(r.post(`/finance/payments/${n}/reject`,{remark:e}))}export{p as a,c as g,i as r};

@@ -1,0 +1,1 @@
+import{d as e,y as a,z as t,D as o}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";/*! Element Plus Icons Vue v2.3.2 */var r=e({name:"Flag",__name:"flag",setup(l){return(s,n)=>(a(),t("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 1024 1024"},[o("path",{fill:"currentColor",d:"M288 128h608L736 384l160 256H288v320h-96V64h96z"})]))}}),m=r;export{m as default};

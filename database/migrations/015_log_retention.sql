@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     KEY idx_audit_logs_action_name (action_name),
     KEY idx_audit_logs_business (module_name, business_id),
     KEY idx_audit_logs_created_at (created_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT IGNORE INTO audit_logs (
     id,

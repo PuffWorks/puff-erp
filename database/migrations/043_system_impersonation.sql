@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS sys_impersonation_logs (
     INDEX idx_target_user_id (target_user_id),
     INDEX idx_started_at (started_at),
     INDEX idx_status (status)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='代登录日志表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='代登录日志表' ROW_FORMAT=DYNAMIC;
 
 INSERT INTO permissions (code, name, permission_type, module, path, method, sort, status)
 VALUES

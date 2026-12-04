@@ -1,0 +1,1 @@
+import{d as e,y as t,z as a,D as o}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";/*! Element Plus Icons Vue v2.3.2 */var r=e({name:"CaretTop",__name:"caret-top",setup(p){return(s,c)=>(t(),a("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 1024 1024"},[o("path",{fill:"currentColor",d:"M512 320 192 704h639.936z"})]))}}),l=r;export{l as default};

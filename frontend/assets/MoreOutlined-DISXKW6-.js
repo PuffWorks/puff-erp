@@ -1,0 +1,1 @@
+import{d as c,y as n,z as o,D as e}from"./vendor-vue-CfvhbRKw.js";const l={viewBox:"0 0 48 48",fill:"currentColor"},a=c({name:"MoreOutlined",__name:"MoreOutlined",setup(t){return(s,r)=>(n(),o("svg",l,[...r[0]||(r[0]=[e("circle",{cx:"24",cy:"8",r:"4"},null,-1),e("circle",{cx:"24",cy:"24",r:"4"},null,-1),e("circle",{cx:"24",cy:"40",r:"4"},null,-1)])]))}});export{a as _};

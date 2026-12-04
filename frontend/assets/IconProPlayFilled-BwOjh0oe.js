@@ -1,0 +1,1 @@
+import{d as a,y as l,z as o,D as t}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";var r={viewBox:"0 0 48 48",fill:"currentColor"},d=a({name:"PlayFilled",__name:"PlayFilled",setup(n){return(s,e)=>(l(),o("svg",r,[...e[0]||(e[0]=[t("path",{d:"M7 9C7 6 8 4 12 6L40 21C43 23 43 25 40 27L12 42C8 44 7 42 7 39Z"},null,-1)])]))}});export{d as default};

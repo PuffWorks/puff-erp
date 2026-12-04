@@ -1,0 +1,1 @@
+import{d as e,y as a,z as t,D as o}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";/*! Element Plus Icons Vue v2.3.2 */var s=e({name:"Minus",__name:"minus",setup(n){return(r,m)=>(a(),t("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 1024 1024"},[o("path",{fill:"currentColor",d:"M128 544h768a32 32 0 1 0 0-64H128a32 32 0 0 0 0 64"})]))}}),i=s;export{i as default};

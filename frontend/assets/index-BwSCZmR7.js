@@ -1,0 +1,1 @@
+import{as as o}from"./index-C9FsWPHm.js";import{u as n}from"./_utils-DjL-9SXg.js";const c=(t,i)=>n(o.get(`/notifications/${t}`,{params:i})),e=(t,i)=>n(o.post(`/notifications/${t}`,i)),f=(t,i)=>n(o.put(`/notifications/${t}`,i)),r=t=>n(o.delete(`/notifications/${t}`));export{c as a,f as b,r as c,e as n};

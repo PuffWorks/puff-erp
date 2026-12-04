@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS product_categories (
     KEY idx_product_categories_parent (parent_id),
     KEY idx_product_categories_status (status),
     KEY idx_product_categories_deleted (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品分类';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品分类' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS brand_categories (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS brand_categories (
     KEY idx_brand_categories_parent (parent_id),
     KEY idx_brand_categories_status (status),
     KEY idx_brand_categories_deleted (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌分类';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌分类' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS brands (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -102,7 +102,7 @@ CREATE TABLE IF NOT EXISTS brands (
     KEY idx_brands_category (brand_category_id),
     KEY idx_brands_status (status),
     KEY idx_brands_deleted (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='品牌' ROW_FORMAT=DYNAMIC;
 
 CALL add_column_if_missing('products', 'product_category_id', 'BIGINT UNSIGNED NOT NULL DEFAULT 0', 'category');
 CALL add_column_if_missing('products', 'brand_category_id', 'BIGINT UNSIGNED NOT NULL DEFAULT 0', 'product_category_id');

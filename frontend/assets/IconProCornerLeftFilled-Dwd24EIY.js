@@ -1,0 +1,1 @@
+import{d as o,y as r,z as t,D as a}from"./vendor-vue-CfvhbRKw.js";import"./index-C9FsWPHm.js";var l={viewBox:"0 0 48 48",fill:"currentColor"},d=o({name:"CornerLeftFilled",__name:"CornerLeftFilled",setup(n){return(s,e)=>(r(),t("svg",l,[...e[0]||(e[0]=[a("path",{d:"M48 48H0C24 48 48 24 48 0Z"},null,-1)])]))}});export{d as default};

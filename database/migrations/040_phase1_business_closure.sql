@@ -82,7 +82,7 @@ CREATE TABLE IF NOT EXISTS sales_order_stock_checks (
     KEY idx_sales_stock_check_order (sales_order_id, line_no),
     KEY idx_sales_stock_check_sku (sku_id),
     KEY idx_sales_stock_check_shortage (sales_order_id, need_purchase, shortage_qty)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CALL add_column_if_missing('system_app_settings', 'enable_quotation_approval', 'TINYINT(1) NOT NULL DEFAULT 1', 'logo_url');
 CALL add_column_if_missing('system_app_settings', 'enable_sales_approval', 'TINYINT(1) NOT NULL DEFAULT 1', 'enable_quotation_approval');

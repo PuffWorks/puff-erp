@@ -1,0 +1,1 @@
+import{aC as o,w as i}from"./vendor-vue-CfvhbRKw.js";function t(n){const e=o("(max-width: 768px)");return i(e,a=>{}),{mobile:e}}function r(n){const e=o("(pointer: coarse)");return i(e,a=>{}),{mobileDevice:e}}export{t as a,r as u};

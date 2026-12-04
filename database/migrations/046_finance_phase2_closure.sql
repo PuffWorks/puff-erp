@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS finance_invoices (
     KEY idx_fin_invoice_receivable (receivable_id),
     KEY idx_fin_invoice_payable (payable_id),
     KEY idx_fin_invoice_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS finance_expense_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS finance_expense_orders (
     KEY idx_fin_expense_bearer (bearer_type, bearer_id),
     KEY idx_fin_expense_include_cost (include_cost),
     KEY idx_fin_expense_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO number_rules (biz_type, display_name, prefix, date_format, sequence_length, status, remark) VALUES
 ('finance_invoice', 'Finance Invoice', 'FP', '20060102', 4, 'active', ''),

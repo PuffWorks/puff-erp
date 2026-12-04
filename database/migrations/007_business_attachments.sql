@@ -15,4 +15,4 @@ CREATE TABLE IF NOT EXISTS business_attachments (
     KEY idx_business_attachments_biz (business_type, business_id),
     KEY idx_business_attachments_status (status),
     KEY idx_business_attachments_uploaded_at (uploaded_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;

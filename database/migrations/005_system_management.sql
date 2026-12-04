@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS system_dicts (
     deleted_at DATETIME NULL,
     KEY idx_system_dicts_status (status),
     KEY idx_system_dicts_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS system_dict_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS system_dict_items (
     KEY idx_system_dict_items_dict_id (dict_id),
     KEY idx_system_dict_items_status (status),
     KEY idx_system_dict_items_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS number_rules (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS number_rules (
     deleted_at DATETIME NULL,
     KEY idx_number_rules_status (status),
     KEY idx_number_rules_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO system_dicts (id, code, name, status, remark) VALUES
 (1, 'common_status', 'Common Status', 'active', ''),

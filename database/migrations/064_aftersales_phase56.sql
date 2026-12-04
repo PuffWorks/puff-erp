@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS aftersales_visits (
     KEY idx_aftersales_visits_status (status),
     KEY idx_aftersales_visits_visit_user (visit_user_id),
     KEY idx_aftersales_visits_deleted_at (deleted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后客户回访';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后客户回访' ROW_FORMAT=DYNAMIC;
 
 INSERT INTO number_rules (biz_type, display_name, prefix, date_format, sequence_length, status, remark)
 VALUES ('aftersales_visit', '售后回访编号', 'AV', '20060102', 4, 'active', '售后回访编号规则')

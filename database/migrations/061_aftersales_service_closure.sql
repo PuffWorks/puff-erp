@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS aftersales_ticket_records (
     KEY idx_aftersales_records_ticket (ticket_id, created_at),
     KEY idx_aftersales_records_operator (operator_id),
     KEY idx_aftersales_records_type (record_type)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后工单处理记录表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后工单处理记录表' ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS aftersales_ticket_operation_logs (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -137,7 +137,7 @@ CREATE TABLE IF NOT EXISTS aftersales_ticket_operation_logs (
     KEY idx_aftersales_logs_ticket (ticket_id, created_at),
     KEY idx_aftersales_logs_action (action),
     KEY idx_aftersales_logs_operator (operator_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后工单操作日志表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后工单操作日志表' ROW_FORMAT=DYNAMIC;
 
 INSERT INTO permissions (code, name, permission_type, module, path, method, sort, status) VALUES
 ('aftersales:ticket:list', '售后工单列表', 'api', 'aftersales', '/api/v1/aftersales/tickets', 'GET', 1401, 'active'),

@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS inventory_freeze_orders (
     KEY idx_freeze_warehouse_status (warehouse_id, status),
     KEY idx_freeze_action_reason (action_type, reason_type),
     KEY idx_freeze_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_freeze_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS inventory_freeze_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_freeze_items_order (freeze_order_id),
     KEY idx_freeze_items_product_sku (product_id, sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_transfer_orders (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS inventory_transfer_orders (
     KEY idx_transfer_from_status (from_warehouse_id, status),
     KEY idx_transfer_to_status (to_warehouse_id, status),
     KEY idx_transfer_deleted_at (deleted_at)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 CREATE TABLE IF NOT EXISTS inventory_transfer_order_items (
     id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS inventory_transfer_order_items (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_transfer_items_order (transfer_order_id),
     KEY idx_transfer_items_product_sku (product_id, sku_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC;
 
 INSERT INTO number_rules (biz_type, display_name, prefix, date_format, sequence_length, status, remark) VALUES
 ('inventory_freeze', 'Inventory Freeze', 'DJ', '20060102', 4, 'active', ''),

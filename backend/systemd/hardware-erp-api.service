@@ -1,9 +1,11 @@
 [Unit]
-Description=Hardware ERP API
+Description=PUFF AIM ERP Backend API Service
 After=network-online.target mysqld.service redis.service
 Wants=network-online.target
 
 [Service]
+User=hardware-erp
+Group=hardware-erp
 Type=simple
 WorkingDirectory=/www/wwwroot/hardware-erp/backend
 ExecStart=/www/wwwroot/hardware-erp/backend/hardware-erp -config /www/wwwroot/hardware-erp/backend/config.yaml
